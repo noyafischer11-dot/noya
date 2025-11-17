@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סייבר1 - מדריך קוד</title>
+    <style>
+        body {
+            background-color: #ffe6f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            background-color: #ff99cc;
+            color: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        h2 {
+            background-color: #ffb3d9;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        p {
+            background-color: #fff;
+            padding: 15px;
+            border-left: 5px solid #ff66aa;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            white-space: pre-wrap;
+            margin-bottom: 20px;
+        }
+
+        code {
+            display: block;
+            background-color: #f8d7e0;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #ff99cc, #ff66aa);
+        }
+    </style>
+</head>
+<body>
+
+<h1>איך קוראים ומדפיסים קובץ</h1>
+<p><code>
+with open("file1.txt", "r") as f:  # פתיחת הקובץ לקריאה<br>
+    content = f.read()               # קריאה של כל התוכן<br>
+    print(content)                   # הדפסת התוכן למסך
+</code></p>
+
+<h1>איך כותבים על קובץ קיים (מוחק הכל)</h1>
+<p><code>
+with open("file1.txt", "w") as f:  # פתיחת הקובץ לכתיבה (מוחק את התוכן הקיים)<br>
+    f.write("כתיבה חדשה לקובץ\nשורה נוספת")  # כתיבת תוכן חדש
+</code></p>
+
+<h1>הוספת שורה חדשה לקובץ קיים</h1>
+<p><code>
+with open("file1.txt", "a") as f:  # פתיחת הקובץ להוספה (append)<br>
+    f.write("שורה נוספת שמתווספת\n")  # הוספת שורה מבלי למחוק את הקיים
+</code></p>
+
+<h1>רשימות</h1>
+<p><code>
+my_list = [1, 2, 3]  # יצירת רשימה<br>
+my_list[0] = 10      # שינוי פריט ראשון ברשימה
+</code></p>
+
+<h1>מילונים</h1>
+<p><code>
+my_dict = {"name": "Noya", "age": 16}  # יצירת מילון<br>
+my_dict["age"] = 17                     # שינוי ערך<br>
+all_keys = my_dict.keys()               # קבלת כל המפתחות<br>
+all_values = my_dict.values()           # קבלת כל הערכים
+</code></p>
+
+<h1>ספריית requests - GET</h1>
+<p><code>
+import requests<br>
+response = requests.get("https://example.com")  # שליחת בקשת GET<br>
+print(response.text)  # הדפסת תוכן ה-HTML שהתקבל
+</code></p>
+
+<h1>ספריית requests - POST</h1>
+<p><code>
+import requests<br>
+data = {"username": "noya", "password": "1234"}  # הנתונים שישלחו<br>
+response = requests.post("https://example.com/login", data=data)  # שליחת בקשת POST<br>
+print(response.text)  # הדפסת התגובה
+</code></p>
+
+<h1>BeautifulSoup</h1>
+<p><code>
+from bs4 import BeautifulSoup<br>
+html_doc = "&lt;html&gt;&lt;body&gt;&lt;h1&gt;Hello World&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;"<br>
+soup = BeautifulSoup(html_doc, "html.parser")  # ניתוח HTML<br>
+print(soup.h1.text)  # הדפסת הטקסט שבתוך h1
+</code></p>
+
+<h1>SQL בסיסי</h1>
+<p><code>
+data_noya = [<br>
+    {"name": "Noya", "age": 16},<br>
+    {"name": "Alice", "age": 17},<br>
+    {"name": "Bob", "age": 15}<br>
+]<br>
+print("כל הרשומות:")<br>
+for row in data_noya:<br>
+    print(row)<br>
+print("\nרק שמות:")<br>
+for row in data_noya:<br>
+    print(row["name"])
+</code></p>
+
+<h2>INSERT</h2>
+<p><code>
+data_noya.append({"name": "Charlie", "age": 18})  # הוספת רשומה חדשה<br>
+for row in data_noya:<br>
+    print(row)
+</code></p>
+
+<h2>UPDATE</h2>
+<p><code>
+for row in data_noya:<br>
+    if row["name"] == "Noya":  # תנאי בדיקה<br>
+        row["age"] = 17        # שינוי ערך<br>
+for row in data_noya:<br>
+    print(row)
+</code></p>
+
+<h2>DELETE</h2>
+<p><code>
+for row in data_noya[:]:  # שימוש בעותק של הרשימה למחיקה בטוחה<br>
+    if row["age"] == 18:<br>
+        data_noya.remove(row)<br>
+for row in data_noya:<br>
+    print(row)
+</code></p>
+
+<h1>sqlite3 בסיסי</h1>
+<p><code>
+import sqlite3<br>
+conn = sqlite3.connect("my_database.db")  # פתיחת DB או יצירתו<br>
+cursor = conn.cursor()  # יצירת cursor<br>
+cursor.execute("CREATE TABLE IF NOT EXISTS students (name TEXT, age INTEGER)")  # יצירת טבלה<br>
+conn.commit()  # שמירת שינויים<br>
+conn.close()  # סגירת החיבור
+</code></p>
+
+<h1>sqlite3 מתקדם עם פונקציות</h1>
+<p><code>
+import sqlite3  # מייבאים את הספרייה<br>
+file = "Our_data.db"  # קובץ DB<br>
+def read_db(DBfile, SQL):<br>
+    connectionDB = sqlite3.connect(DBfile)  # חיבור למסד<br>
+    cursor = connectionDB.cursor()           # יצירת cursor<br>
+    cursor.execute(SQL)                      # הרצת SQL<br>
+    data = cursor.fetchall()                 # קבלת כל התוצאות<br>
+    connectionDB.commit()                    # שמירת שינויים (SELECT לא משנה)<br>
+    connectionDB.close()                     # סגירת החיבור<br>
+    return data                              # החזרת הנתונים<br>
+SQL = "SELECT * FROM employee_records"  # שאילתת SELECT<br>
+data = read_db(file, SQL)  # קריאה לפונקציה<br>
+for line in data:<br>
+    print(line)  # הדפסת כל רשומה
+</code></p>
+
+<h1>פונקציות פייתון</h1>
+<p><code>
+def greet_person(name):  # הגדרת פונקציה<br>
+    print(f"Hello, {name}!")  # הדפסת הודעה<br>
+greet_person("Alice")<br>
+greet_person("Bob")
+</code></p>
+
+<h1>SQL בסיסי עם SQLite</h1>
+<p><code>
+import sqlite3  # מייבאים את ספריית sqlite3, שמאפשרת לעבוד עם מסדי נתונים SQLite<br><br>
+
+# ----------------------------<br>
+# יצירת משתנה שמכיל את שם קובץ מסד הנתונים<br>
+file = "Our_data.db"  # זהו קובץ ה-DB שבו נמצאת הטבלה שלנו<br><br>
+
+# ----------------------------<br>
+# פונקציה לקריאת נתונים מהמסד<br>
+def read_db(DBfile, SQL):<br>
+    connectionDB = sqlite3.connect(DBfile)  # יצירת חיבור למסד הנתונים<br>
+    # connectionDB עכשיו הוא האובייקט שמייצג את המסד שלנו, דרכו נבצע פעולות<br>
+    cursor = connectionDB.cursor()  # יצירת cursor – כלי דרכו מריצים פקודות SQL<br>
+    cursor.execute(SQL)             # הרצת הפקודה SQL על המסד דרך ה-cursor<br>
+    data = cursor.fetchall()        # שליפת כל התוצאות מה-cursor<br>
+    # fetchall() מחזיר רשימה של tuples, שכל tuple הוא רשומה מהטבלה<br>
+    connectionDB.commit()           # שמירת שינויים במסד (SELECT לא משנה)<br>
+    connectionDB.close()            # סגירת החיבור למסד<br>
+    return data                     # החזרת הנתונים שקיבלנו מהמסד לפונקציה<br><br>
+
+# ----------------------------<br>
+# כתיבת פקודת SQL לשליפת כל הרשומות מהטבלה<br>
+SQL = "SELECT * FROM employee_records"  # מחזיר את כל העמודות וכל הרשומות בטבלה employee_records<br>
+data = read_db(file, SQL)               # קריאה לפונקציה read_db עם קובץ ה-DB והפקודה SQL<br>
+
+# ----------------------------<br>
+# הדפסת כל רשומה בנפרד<br>
+for line in data:<br>
+    print(line)  # line הוא tuple שמכיל את כל הערכים של הרשומה, לדוגמה: (id, name, age, position)
+</code></p>
+
+<h1>שילוב AI עם SQLite</h1>
+<p><code>
+import apikey  # מייבאים קובץ עם מפתח ה-API<br>
+from google import genai  # מייבאים את הספרייה של Google GenAI<br>
+import sqlite3  # מייבאים את ספריית SQLite<br><br>
+
+DBFILE = "maketable.db"  # קובץ מסד הנתונים<br>
+client = genai.Client(api_key=apikey.key)  # יצירת אובייקט לקשר עם Google GenAI עם מפתח ה-API<br><br>
+
+# ----------------------------<br>
+# פונקציה ששולחת prompt למודל AI ומחזירה את הטקסט שהמודל ייצר<br>
+def promptcheck(prompt):<br>
+    model = "gemini-2.0-flash"  # בוחרים את מודל ה-AI<br>
+    response = client.models.generate_content(model=model, contents=prompt)  # שולחים את ה-prompt למודל<br>
+    return response.text  # מחזיר את הטקסט שהמודל יצר<br><br>
+
+# ----------------------------<br>
+# Prompt שמבקש מה-AI ליצור טבלה עם 20 רשומות<br>
+prompt = "make an table with the labels id ,car_name,sells_amount,production_amount and give me full 20 records on table using |. return just the table"<br>
+table = promptcheck(prompt)  # הקריאה לפונקציה שולחת את ה-prompt למודל ומחזירה את הטבלה<br>
+
+# ----------------------------<br>
+# מפרקים את הטבלה לשורות ומסירים את השורות הראשונות והאחרונות שהמודל מוסיף (כותרות וסיכום)<br>
+list_table = table.split("\n")[3:-2]<br><br>
+
+# ----------------------------<br>
+# פונקציה להרצת פקודות SQL על מסד הנתונים<br>
+def tabletodb(DBfile, SQL):<br>
+    connectionDB = sqlite3.connect(DBfile)  # פתיחת חיבור למסד הנתונים<br>
+    cursor = connectionDB.cursor()          # יצירת cursor להרצת SQL<br>
+    cursor.execute(SQL)                     # הרצת הפקודה SQL<br>
+    connectionDB.commit()                   # שמירת השינויים במסד<br>
+    connectionDB.close()                    # סגירת החיבור<br><br>
+
+# ----------------------------<br>
+# פקודת SQL ליצירת טבלה אם היא לא קיימת<br>
+create_table_sql = """<br>
+CREATE TABLE IF NOT EXISTS cars (<br>
+id INTEGER,  # מזהה ייחודי לכל רכב<br>
+car_name TEXT,  # שם הרכב<br>
+sells_amount INTEGER,  # כמות מכירות<br>
+production_amount INTEGER  # כמות ייצור<br>
+);<br>
+"""<br>
+tabletodb(DBFILE, create_table_sql)  # יצירת הטבלה במסד<br><br>
+
+# ----------------------------<br>
+# הכנסת כל השורות מה-AI למסד הנתונים<br>
+for line in list_table:<br>
+    # מפצל את השורה לפי התו "|" כדי לקבל את הערכים<br>
+    # המודל מחזיר שורה עם פורמט: | id | car_name | sells_amount | production_amount |<br>
+    parts = line.split("|")<br>
+    id = int(parts[1])<br>
+    car_name = parts[2].strip()  # הסרת רווחים מיותרים<br>
+    sells_amount = int(parts[3])<br>
+    production_amount = int(parts[4])<br>
+    # הכנת פקודת SQL להוספת הרשומה למסד<br>
+    SQL = f"INSERT INTO cars VALUES ({id}, '{car_name}', {sells_amount}, {production_amount})"<br>
+    tabletodb(DBFILE, SQL)  # הרצת הפקודה והוספת הרשומה
+</code></p>
+
+<h1>פונקציות פייתון</h1>
+<p><code>
+def greet_person(name):  # הגדרת פונקציה<br>
+    print(f"Hello, {name}!")  # הדפסת הודעה<br>
+greet_person("Alice")<br>
+greet_person("Bob")
+</code></p>
+</body>
+</html>
