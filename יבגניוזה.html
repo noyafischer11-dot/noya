@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8" />
+<title>Happy Birthday</title>
+<style>
+  body {
+    margin: 0;
+    background: #b6ffb0; /* ירוק בהיר */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial;
+    flex-direction: column;
+  }
+
+  /* הלב */
+  #heart {
+    width: 150px;
+    height: 150px;
+    background: #0a5c0a; /* ירוק כהה */
+    transform: rotate(-45deg);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  #heart:hover {
+    transform: rotate(-45deg) scale(1.1);
+  }
+  #heart::before, #heart::after {
+    content: "";
+    width: 150px;
+    height: 150px;
+    background: #0a5c0a;
+    border-radius: 50%;
+    position: absolute;
+  }
+  #heart::before {
+    top: -75px;
+    left: 0;
+  }
+  #heart::after {
+    left: 75px;
+    top: 0;
+  }
+
+  /* כרטיס ברכה */
+  #card {
+    width: 400px;
+    background: white;
+    border: 2px solid #0a5c0a;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  #card img {
+    max-width: 100%;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div id="heart"></div>
+
+<audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay></audio>
+
+<div id="card">
+  <p>מזל טוב יבגני שתמשיך להיות חנון מחשבים גאון בהצלחה בתואר עד 120!!!!!!!!!!!!!! שתהיה הכי שמח ומאושר ועשיר ובריא בריאות הגוף בריאות הנפש שתהיה בעושר וכושר שיום אחד תגיע לגובה שלי עד 120!!! Вы стали на один год ближе к смерти!!</p>
+  <br>
+  <p>לחץ:</p>
+  <a href="https://open.spotify.com/playlist/3dY2fdNcqH2GRYDDI0NqOn?si=DpBotSYxS8eTtNXDU9muFg" target="_blank">למעבר לפלייליסט</a>
+  <img src="" alt="תמונה כאן" id="extraImage">
+</div>
+
+<script>
+  const heart = document.getElementById("heart");
+  const song = document.getElementById("song");
+
+  heart.addEventListener("click", () => {
+    song.play();
+  });
+</script>
+
+</body>
+</html>
+
